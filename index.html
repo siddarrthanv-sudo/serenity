@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Serenitee – Pain | Palliative | Rehabilitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --teal: #1a3a4a;
+    --teal-dark: #122a38;
+    --green: #6dbf40;
+    --green-dark: #4e9a2c;
+    --light-bg: #f0f4f7;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5a6a72;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: #fff; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 60px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .logo-box {
+    width: 52px; height: 52px;
+    border: 2px solid var(--teal);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--teal);
+    position: relative;
+  }
+  .logo-box span { color: var(--green); }
+  .logo-text { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .logo-text strong { display: block; color: var(--teal); font-size: 16px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 15px; transition: color .2s; }
+  .nav-links a:hover { color: var(--green); }
+  .btn-appt {
+    background: var(--teal);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-appt:hover { background: var(--teal-dark); }
+
+  /* ── HERO ── */
+  #hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 92vh;
+    background: linear-gradient(135deg, #e8f0f5 0%, #f0f7ee 100%);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border-radius: 50px;
+    padding: 8px 18px; font-size: 14px; color: var(--muted);
+    margin-bottom: 28px; width: fit-content;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .hero-badge::before { content: "📍"; }
+  .hero-left h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero-left h1 span { color: var(--green); }
+  .hero-tagline {
+    font-size: 22px; font-weight: 600;
+    color: var(--green); margin-bottom: 20px;
+  }
+  .hero-desc {
+    font-size: 16px; color: var(--muted); line-height: 1.7;
+    max-width: 480px; margin-bottom: 32px;
+  }
+  .hero-badges {
+    display: flex; gap: 24px; margin-bottom: 36px; flex-wrap: wrap;
+  }
+  .badge-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 500; color: var(--muted);
+  }
+  .badge-icon { font-size: 18px; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: #fff;
+    padding: 14px 28px; border-radius: 10px;
+    font-weight: 600; font-size: 16px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--teal);
+    padding: 14px 28px; border-radius: 10px;
+    font-weight: 600; font-size: 16px;
+    text-decoration: none; border: 2px solid var(--teal);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all .2s;
+  }
+  .btn-secondary:hover { background: var(--teal); color: #fff; }
+
+  .hero-right {
+    background: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 60px 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card {
+    background: var(--teal);
+    border-radius: 20px;
+    padding: 40px;
+    color: #fff;
+    text-align: center;
+    max-width: 420px; width: 100%;
+    position: relative;
+  }
+  .hero-card-brand {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 12px;
+  }
+  .hero-card-logo {
+    width: 72px; height: 72px;
+    border: 3px solid var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 700; color: var(--teal);
+    background: #fff;
+  }
+  .hero-card-logo span { color: var(--green); }
+  .wellness-text h2 {
+    font-size: 32px; font-weight: 700; color: var(--green); line-height: 1.1;
+  }
+  .wellness-text p { font-size: 22px; color: #fff; font-weight: 600; }
+  .hero-card-name {
+    font-size: 26px; font-weight: 700; color: #fff;
+    margin: 20px 0 4px;
+  }
+  .hero-card-name span { color: var(--green); }
+  .hero-card-quals { font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+  .hero-card-phone {
+    font-size: 24px; font-weight: 700; color: var(--green);
+    margin-bottom: 20px;
+  }
+  .hero-card-tagline {
+    font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .hero-card-tagline strong { color: var(--green); font-size: 15px; display: block; }
+  .floating-badge {
+    position: absolute; bottom: -16px; right: -16px;
+    background: #fff; border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .float-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green); display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .float-text strong { display: block; font-weight: 700; font-size: 16px; color: var(--teal); }
+  .float-text span { font-size: 13px; color: var(--muted); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 60px; }
+  .section-label {
+    text-align: center; font-size: 13px; font-weight: 600;
+    color: var(--green); text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    text-align: center; font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700; margin-bottom: 16px;
+  }
+  .section-title span { color: var(--green); }
+  .section-sub {
+    text-align: center; color: var(--muted); font-size: 17px;
+    max-width: 640px; margin: 0 auto 60px; line-height: 1.7;
+  }
+
+  /* ── FOUNDER ── */
+  #founder { background: #fff; }
+  .founder-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-style: italic; text-align: center;
+    color: var(--teal); margin-bottom: 24px;
+    max-width: 700px; margin: 0 auto 20px;
+  }
+  .founder-body {
+    text-align: center; color: var(--muted); font-size: 17px;
+    max-width: 680px; margin: 0 auto 60px; line-height: 1.8;
+  }
+  .founder-split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .about-left h3 {
+    font-size: 14px; font-weight: 600; color: var(--green);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .about-left h2 {
+    font-size: clamp(28px, 3vw, 38px); font-weight: 700; margin-bottom: 20px;
+  }
+  .about-left h2 span { color: var(--green); }
+  .about-left p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .stats-row { display: flex; gap: 40px; margin-top: 28px; }
+  .stat strong { display: block; font-size: 28px; font-weight: 800; color: var(--green); }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .about-right { position: relative; }
+  .doc-card {
+    background: var(--teal); border-radius: 20px;
+    padding: 40px; color: #fff; text-align: center;
+  }
+  .doc-card h3 { font-size: 28px; font-weight: 700; color: var(--green); }
+  .doc-card h3 span { color: #fff; }
+  .doc-card .quals { font-size: 12px; color: rgba(255,255,255,.7); margin: 8px 0 16px; }
+  .doc-card .phone { font-size: 22px; font-weight: 700; color: var(--green); }
+  .doc-tagline {
+    margin-top: 20px; font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.6;
+  }
+  .doc-tagline strong { color: var(--green); font-size: 15px; display: block; margin-top: 4px; }
+
+  /* ── VALUES ── */
+  #values { background: #f7fafc; }
+  .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+  .value-card {
+    background: #fff; border-radius: 18px;
+    padding: 40px 32px; text-align: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .value-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .value-icon {
+    width: 64px; height: 64px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin: 0 auto 20px;
+  }
+  .icon-teal { background: var(--teal); }
+  .icon-green { background: var(--green); }
+  .value-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .value-card p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .values-cta { text-align: center; margin-top: 48px; }
+
+  /* ── SERVICES ── */
+  #services { background: #fff; }
+  .services-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; }
+  .service-card {
+    border-radius: 20px; padding: 40px;
+    background: var(--light-bg);
+    border-left: 5px solid var(--green);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .service-icon { font-size: 36px; margin-bottom: 16px; }
+  .service-card h3 { font-size: 21px; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
+  .service-card .focus { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 12px; }
+  .service-card p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 14px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: #fff; border: 1px solid #d0dde5;
+    border-radius: 50px; padding: 5px 14px;
+    font-size: 12px; font-weight: 500; color: var(--teal);
+  }
+
+  /* ── TEAM ── */
+  #team { background: #f7fafc; }
+  .team-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 36px; max-width: 860px; margin: 0 auto; }
+  .team-card {
+    background: #fff; border-radius: 20px;
+    padding: 40px; text-align: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform .2s;
+  }
+  .team-card:hover { transform: translateY(-4px); }
+  .team-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--green));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin: 0 auto 20px;
+    font-family: 'Playfair Display', serif; color: #fff; font-weight: 700;
+  }
+  .team-card h3 { font-size: 20px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+  .team-card .role { font-size: 14px; color: var(--green); font-weight: 600; margin-bottom: 14px; }
+  .team-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  /* ── FAQ ── */
+  #faq { background: #fff; }
+  .faq-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 960px; margin: 0 auto; }
+  .faq-item {
+    border-radius: 14px; background: var(--light-bg);
+    padding: 28px; cursor: pointer;
+    transition: background .2s;
+  }
+  .faq-item:hover { background: #e0ecf3; }
+  .faq-q {
+    font-weight: 600; font-size: 16px; color: var(--teal);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+  .faq-q::after { content: "+"; font-size: 22px; color: var(--green); flex-shrink: 0; transition: transform .2s; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a {
+    margin-top: 14px; color: var(--muted); font-size: 15px; line-height: 1.7;
+    display: none;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--teal); }
+  #contact .section-title { color: #fff; }
+  #contact .section-sub { color: rgba(255,255,255,.7); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info h3 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .contact-icon { font-size: 24px; }
+  .contact-item h4 { font-size: 15px; font-weight: 600; color: rgba(255,255,255,.7); }
+  .contact-item p { font-size: 18px; font-weight: 600; color: #fff; }
+  .contact-form-box {
+    background: #fff; border-radius: 20px; padding: 40px;
+  }
+  .contact-form-box h3 { font-size: 22px; font-weight: 700; color: var(--teal); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid #dde5eb; border-radius: 10px;
+    font-size: 15px; font-family: 'DM Sans', sans-serif;
+    color: var(--text); outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--green);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .btn-submit {
+    width: 100%; background: var(--teal); color: #fff;
+    border: none; padding: 15px; border-radius: 10px;
+    font-size: 17px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+  .btn-submit:hover { background: var(--teal-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--teal-dark); color: rgba(255,255,255,.6);
+    padding: 30px 60px; display: flex;
+    align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  footer p { font-size: 14px; }
+  footer a { color: var(--green); text-decoration: none; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 14px; color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--green); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px;
+    background: #25d366; color: #fff;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none; z-index: 999;
+    transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp .6s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: .1s; }
+  .hero-left > *:nth-child(2) { animation-delay: .2s; }
+  .hero-left > *:nth-child(3) { animation-delay: .3s; }
+  .hero-left > *:nth-child(4) { animation-delay: .4s; }
+  .hero-left > *:nth-child(5) { animation-delay: .5s; }
+  .hero-left > *:nth-child(6) { animation-delay: .6s; }
+  .hero-right { animation: fadeUp .8s ease .3s both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    section { padding: 60px 24px; }
+    .services-grid, .values-grid, .team-grid, .faq-grid, .contact-grid, .founder-split { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; }
+    footer { padding: 24px; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box"><span>S</span></div>
+    <div class="logo-text">
+      <strong>Serenitee</strong>
+      Pain | Palliative | Rehabilitation
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#founder">About Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn-appt">Get Your Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Caring for patients across Vijayawada</div>
+    <h1>The Gateway to <span>Healing</span></h1>
+    <p class="hero-tagline">Restoring Comfort. Enhancing Life.</p>
+    <p class="hero-desc">Specialized expertise in interventional pain management, palliative medicine, and comprehensive rehabilitation—helping you live with dignity, independence, and less pain.</p>
+    <div class="hero-badges">
+      <div class="badge-item"><span class="badge-icon">👤</span> Expert Led</div>
+      <div class="badge-item"><span class="badge-icon">💚</span> Truly Holistic</div>
+      <div class="badge-item"><span class="badge-icon">🔬</span> Diagnostic Excellence</div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">📅 Book Appointment</a>
+      <a href="tel:+917730955955" class="btn-secondary">📞 Call Now</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-brand">
+        <div class="hero-card-logo"><span>S</span></div>
+        <div class="wellness-text">
+          <h2>Wellness</h2>
+          <p>Begins Here</p>
+        </div>
+      </div>
+      <p class="hero-card-name"><span>Dr.</span>BST Sai</p>
+      <p class="hero-card-quals">MD. Physician (UKR) | MD. Anaesthesia &amp; Critical Care<br/>Pain &amp; Palliative Care Physician</p>
+      <p class="hero-card-phone">+91 7730 955955</p>
+      <p class="hero-card-tagline">
+        At Serenitee, we believe that healing is more than treatment, it's about restoring
+        <strong>COMFORT, DIGNITY, AND PEACE OF MIND.</strong>
+      </p>
+      <div class="floating-badge">
+        <div class="float-icon">⚙️</div>
+        <div class="float-text"><strong>24/7</strong><span>Lab Support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER MESSAGE -->
+<section id="founder">
+  <div class="section-label">Founder's Message</div>
+  <p class="founder-quote">"Healing is a journey. Let's walk it together."</p>
+  <p class="founder-body">At Serenitee, we believe medicine is more than a diagnosis—it is the restoration of a person's quality of life. We look beyond scans and reports to see the person behind them: your fears, your goals, and your potential for recovery.</p>
+  <div class="founder-split">
+    <div class="about-left">
+      <h3>Who We Are</h3>
+      <h2>A Sanctuary for <span>Healing</span></h2>
+      <p>Serenitee is a multidisciplinary sanctuary for people living with chronic pain, life-limiting illnesses, and functional limitations.</p>
+      <p>From interventional procedures in-clinic to home-based support where needed, we provide a continuum of care that puts patients first.</p>
+      <div class="stats-row">
+        <div class="stat"><strong>24/7</strong><span>Lab Support</span></div>
+        <div class="stat"><strong>Expert</strong><span>Specialists</span></div>
+        <div class="stat"><strong>Holistic</strong><span>Care Approach</span></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="doc-card">
+        <h3><span>Dr.</span>BST Sai</h3>
+        <p class="quals">MD. Physician (UKR) | MD. Anaesthesia &amp; Critical Care<br/>Pain &amp; Palliative Care Physician</p>
+        <p class="phone">+91 7730 955955</p>
+        <p class="doc-tagline">
+          At Serenitee, we believe that healing is more than treatment, it's about restoring
+          <strong>COMFORT, DIGNITY, AND PEACE OF MIND.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="section-label">About Us: Vision &amp; Values</div>
+  <h2 class="section-title">Our <span>Vision</span></h2>
+  <p class="section-sub">To be India's center of excellence for integrated pain, palliative, and rehabilitative care.</p>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon icon-teal">❤️</div>
+      <h3>Compassion</h3>
+      <p>Treating every patient like family</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon icon-green">🎯</div>
+      <h3>Precision</h3>
+      <p>Guided by evidence-based medicine and 24/7 diagnostic accuracy</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon icon-teal">🤝</div>
+      <h3>Dignity</h3>
+      <p>Prioritising comfort and respect at every stage of life</p>
+    </div>
+  </div>
+  <div class="values-cta">
+    <a href="#contact" class="btn-primary">📅 Book Appointment</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Our Specialized <span>Services</span></h2>
+  <p class="section-sub">Advanced care across pain management, palliative support, rehabilitation, and diagnostics — all under one roof.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💉</div>
+      <h3>Pain Management</h3>
+      <div class="focus">Advanced non-surgical and interventional pain care</div>
+      <p>Nerve blocks, radiofrequency ablation (RFA), epidural injections, and cancer pain optimization for lasting relief.</p>
+      <div class="service-tags">
+        <span class="tag">Chronic Back Pain</span>
+        <span class="tag">Neck Pain</span>
+        <span class="tag">Migraines</span>
+        <span class="tag">Neuropathic Pain</span>
+        <span class="tag">Joint Pain</span>
+        <span class="tag">Post-Surgical</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🫀</div>
+      <h3>Palliative Care</h3>
+      <div class="focus">Enhancing quality of life during serious and life-limiting illness</div>
+      <p>Symptom management, end-of-life care coordination, advance care planning, and family support — with compassion.</p>
+      <div class="service-tags">
+        <span class="tag">Breathlessness</span>
+        <span class="tag">Nausea & Fatigue</span>
+        <span class="tag">Family Support</span>
+        <span class="tag">End-of-Life Care</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏃</div>
+      <h3>Comprehensive Rehabilitation</h3>
+      <div class="focus">Restoring function and independence</div>
+      <p>Stroke and neuro-rehabilitation, geriatric care, cancer rehabilitation, and post-orthopedic recovery programs.</p>
+      <div class="service-tags">
+        <span class="tag">Stroke Rehab</span>
+        <span class="tag">Neuro-Rehab</span>
+        <span class="tag">Geriatric Care</span>
+        <span class="tag">Cancer Rehab</span>
+        <span class="tag">Post-Surgical</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3>Diagnostic &amp; Lab Services</h3>
+      <div class="focus">24/7 advanced laboratory support for rapid, accurate testing</div>
+      <p>Every treatment plan is grounded in up-to-date, reliable diagnostic information with round-the-clock precision.</p>
+      <div class="service-tags">
+        <span class="tag">24/7 Lab Support</span>
+        <span class="tag">Rapid Testing</span>
+        <span class="tag">Accurate Diagnostics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-label">Meet the Experts</div>
+  <h2 class="section-title">Our <span>Team</span></h2>
+  <p class="section-sub">Led by specialists who combine clinical excellence with deep human compassion.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">S</div>
+      <h3>Dr. Bandarupalli Sai</h3>
+      <p class="role">Founder &amp; Lead Specialist – Pain &amp; Palliative Medicine</p>
+      <p>A visionary in pain management, Dr. Sai brings together clinical excellence and deep human compassion to care for the whole person.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">S</div>
+      <h3>Dr. Chilukuri Swathi</h3>
+      <p class="role">Consultant Pathologist</p>
+      <p>Ensuring the foundation of precise diagnosis, Dr. Swathi oversees our 24/7 advanced laboratory so every treatment plan is backed by timely, accurate medical insights.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">Got Questions?</div>
+  <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+  <p class="section-sub">Answers to some of the most common questions our patients ask.</p>
+  <div class="faq-grid">
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">How is palliative care different from hospice?</div>
+      <div class="faq-a">Palliative care is available at any stage of a serious illness and can be given alongside active or curative treatments; it focuses on comfort and quality of life today, not only at the end of life.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Can you treat my back pain without surgery?</div>
+      <div class="faq-a">Yes. Our specialists use interventional blocks and targeted therapies that can provide significant relief, helping many patients avoid or delay surgery.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Do you provide home-based services?</div>
+      <div class="faq-a">Yes. We offer home-based palliative and rehabilitation consultations in selected areas of Vijayawada and Coastal Andhra; our team can confirm availability for your area.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Do I need a referral to visit Serenitee?</div>
+      <div class="faq-a">While many of our patients are referred by their primary doctors or oncologists, you are welcome to contact us directly for a consultation. We also provide referral pads for healthcare professionals.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Is rehabilitation only for those recovering from surgery?</div>
+      <div class="faq-a">Not at all. Our rehabilitation programs are designed for anyone facing mobility issues, including recovery from stroke, neurological conditions, sports injuries, or age-related frailty.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">How do you involve the family in the care process?</div>
+      <div class="faq-a">Family is the heart of the healing process. We provide family counseling and caregiver training, ensuring that loved ones feel empowered, informed, and supported as they care for the patient at home.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="color:rgba(255,255,255,.6)">Reach Us</div>
+  <h2 class="section-title">Book Your <span>Consultation</span></h2>
+  <p class="section-sub">Our team is here to guide you. Reach out today.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <h4>Phone</h4>
+          <p>+91 7730 955955</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <h4>Location</h4>
+          <p>Vijayawada &amp; Coastal Andhra</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🏥</span>
+        <div>
+          <h4>Specialties</h4>
+          <p>Pain | Palliative | Rehabilitation</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <h4>Lab Support</h4>
+          <p>24/7 Advanced Laboratory</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <h3>Request an Appointment</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" placeholder="Age"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXXXXXXX"/>
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" placeholder="Your address"/>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>Pain Management</option>
+          <option>Palliative Care</option>
+          <option>Rehabilitation</option>
+          <option>Diagnostic / Lab</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Referred by Doctor (optional)</label>
+        <input type="text" placeholder="Dr. Name"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Brief description of your condition or query…"></textarea>
+      </div>
+      <button class="btn-submit">📅 Book Appointment</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Serenitee. All rights reserved. | Vijayawada, Andhra Pradesh</p>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#team">Team</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p>Designed with ❤️ for patient care</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/917730955955" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
